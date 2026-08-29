@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>For Jeevu — A Little Birthday Surprise ❤️</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07030c;color:#fff;font-family:Arial,system-ui,sans-serif}
+body{touch-action:pan-y}
+#bg{position:fixed;inset:0;background:
+radial-gradient(circle at 20% 20%,rgba(255,100,170,.18),transparent 35%),
+radial-gradient(circle at 80% 80%,rgba(125,90,255,.16),transparent 35%),#07030c;z-index:0}
+#stars{position:fixed;inset:0;z-index:0}
+.star{position:absolute;width:2px;height:2px;background:white;border-radius:50%;opacity:.65;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.1;transform:scale(1.8)}}
+#progress{position:fixed;top:16px;left:5%;width:90%;height:3px;background:#ffffff20;border-radius:10px;z-index:20}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#ff66a8,#b08cff);transition:.5s}
+#counter{position:fixed;top:27px;right:5%;font:12px monospace;color:#aaa;z-index:20}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:35px 22px;
+opacity:0;visibility:hidden;transform:translateX(70px) scale(.98);transition:opacity .65s ease,transform .65s ease,visibility .65s}
+.slide.active{opacity:1;visibility:visible;transform:translateX(0) scale(1)}
+.card{width:min(760px,94vw);max-height:88vh;overflow:auto;text-align:center;padding:30px 25px;border-radius:30px;
+background:rgba(20,9,28,.82);border:1px solid #ffffff18;box-shadow:0 20px 80px #000b;backdrop-filter:blur(14px)}
+h1{font-size:clamp(38px,10vw,76px);margin:10px 0;background:linear-gradient(90deg,#ff6ba9,#ffd2e5,#bda6ff);
+-webkit-background-clip:text;color:transparent}
+h2{font-size:clamp(27px,7vw,48px);margin:12px 0}
+p{font-size:18px;line-height:1.75;color:#eee}
+.mono{font:15px/1.9 monospace;text-align:left;color:#baffcf;background:#0008;padding:18px;border-radius:18px}
+.cursor{display:inline-block;width:8px;height:18px;background:#baffcf;animation:blink .7s infinite}
+@keyframes blink{50%{opacity:0}}
+.btn{border:0;border-radius:999px;padding:14px 23px;margin:10px 5px;color:#fff;font-weight:800;cursor:pointer;
+background:linear-gradient(90deg,#ff579f,#896cff);box-shadow:0 8px 30px #ff4d9a35;font-size:15px}
+.btn:active{transform:scale(.96)}
+.cake{font-size:85px;animation:bob 1.5s infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.heartBig{font-size:70px;animation:heartbeat 1.2s infinite}
+@keyframes heartbeat{30%{transform:scale(1.12)}60%{transform:scale(1)}}
+.type{min-height:100px}
+.message{text-align:left;white-space:pre-line;background:#ffffff09;padding:20px;border-radius:20px}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.photos img{width:100%;height:210px;object-fit:cover;border-radius:17px}
+.photos img:first-child{grid-column:1/-1;height:300px}
+.quote{font-size:23px;line-height:1.65;font-style:italic}
+.small{font-size:13px;color:#aaa}
+.badge{display:inline-block;padding:7px 13px;border-radius:20px;background:#ffffff0d;color:#ddd;margin:4px}
+.tap{font-size:13px;color:#aaa;margin-top:14px}
+#confetti{position:fixed;inset:0;z-index:50;pointer-events:none}
+.float{position:fixed;bottom:-40px;font-size:24px;z-index:40;pointer-events:none;animation:up 5s linear forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}
+.fadeIn{animation:fadeIn 1s both}.pop{animation:pop .7s both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.5);opacity:0}80%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@media(max-width:560px){
+.card{padding:24px 18px}.photos{grid-template-columns:1fr}.photos img:first-child{grid-column:auto;height:270px}.photos img{height:220px}
+}
+</style>
+</head>
+<body>
+<div id="bg"></div><div id="stars"></div>
+<div id="progress"><div id="bar"></div></div><div id="counter">01 / 10</div>
+<canvas id="confetti"></canvas>
+
+<!-- SLIDE 1 -->
+<section class="slide active" data-title="Opening">
+<div class="card">
+<div class="mono" id="terminal"></div>
+<button class="btn hidden" id="begin">START THE SURPRISE 🎁</button>
+<div class="tap">Tap the button when you're ready...</div>
+</div>
+</section>
+
+<!-- SLIDE 2 -->
+<section class="slide" data-title="Birthday">
+<div class="card">
+<div class="cake pop">🎂</div>
+<div class="small">31 • 08 • 2026</div>
+<h1>Happy Birthday,<br>Jeevu ❤️</h1>
+<p class="quote">“Today isn't just another date.<br>It's the day someone really special was born.”</p>
+<button class="btn next">NEXT ✨</button>
+</div>
+</section>
+
+<!-- SLIDE 3 -->
+<section class="slide" data-title="Question">
+<div class="card">
+<div class="heartBig">🫶🏻</div>
+<h2>Before I say anything...</h2>
+<p>There is something I want you to know.</p>
+<p class="quote">You became one of the most important people in my life without even trying.</p>
+<button class="btn next">KEEP READING 💗</button>
+</div>
+</section>
+
+<!-- SLIDE 4 -->
+<section class="slide" data-title="Friendship">
+<div class="card">
+<div class="badge">BEST FRIEND 🤝</div>
+<h2>Maybe we don't have a perfect name for what we are...</h2>
+<p>But I know what you have been to me.</p>
+<p class="quote">The person who cares.<br>The person who helps.<br>The person who listens.<br>The person I can count on.</p>
+<button class="btn next">ONE MORE... 🥹</button>
+</div>
+</section>
+
+<!-- SLIDE 5 -->
+<section class="slide" data-title="Unsaid">
+<div class="card">
+<div class="heartBig">❤️</div>
+<h2>And about the things I never say...</h2>
+<p class="type" id="typed5"></p>
+<button class="btn next">NEXT 💌</button>
+</div>
+</section>
+
+<!-- SLIDE 6 -->
+<section class="slide" data-title="Letter">
+<div class="card">
+<h2>For you, Jeevu 🥹❤️</h2>
+<div class="message">
+Happy Birthday to one of the most special people in my life.
+
+Thank you for every time you have helped me, supported me, listened to me, made me laugh and simply stayed there when I needed someone.
+
+I may not always know how to express everything I feel, and maybe some things between us don't have a clear name.
+
+But I never want you to doubt this:
+
+I genuinely care about you, I am grateful for you, and your place in my life means a lot to me. ❤️
+
+I hope this year gives you happiness, success, peace and everything you deserve.
+
+Keep being the kind, crazy, caring Jeevu that you are. 😂
+
+And whatever happens in the future, I will always be thankful for the memories we have made.
+
+Happy Birthday, Jeevu. 🎂❤️
+
+— From someone who is very lucky to have you in her life. 🫶🏻
+</div>
+<button class="btn next">OUR MEMORIES 📸</button>
+</div>
+</section>
+
+<!-- SLIDE 7 -->
+<section class="slide" data-title="Memories">
+<div class="card">
+<h2>Little memories, big feelings 📸</h2>
+<p>Some moments don't look extraordinary when they happen...</p>
+<p>but later, they become the moments we never want to forget.</p>
+<div class="photos">
+<img src="memory1.jpg"><img src="memory2.jpg"><img src="memory3.jpg"><img src="memory4.jpg"><img src="memory5.jpg">
+</div>
+<button class="btn next">THERE'S MORE ✨</button>
+</div>
+</section>
+
+<!-- SLIDE 8 -->
+<section class="slide" data-title="Thank You">
+<div class="card">
+<div class="heartBig">🌷</div>
+<h2>Thank you, Jeevu.</h2>
+<p class="quote">For caring when I don't ask.<br>
+For helping when I need it.<br>
+For making ordinary days memorable.<br>
+For simply being you.</p>
+<button class="btn next">LAST TWO... 🥹</button>
+</div>
+</section>
+
+<!-- SLIDE 9 -->
+<section class="slide" data-title="No Pressure">
+<div class="card">
+<div class="small">ONE THING I WANT YOU TO REMEMBER</div>
+<h2>You don't have to say anything. ❤️</h2>
+<p class="quote">“I made this because I wanted you to smile today — not because I expect anything from you.”</p>
+<p>Whatever words are left unsaid, I hope our friendship always stays beautiful.</p>
+<button class="btn next">FINAL SCREEN ♾️</button>
+</div>
+</section>
+
+<!-- SLIDE 10 -->
+<section class="slide" data-title="Final">
+<div class="card">
+<div class="cake">🎂❤️</div>
+<div class="mono" style="text-align:center">
+JEEVU.exe<br><br>
+Relationship: BEST FRIEND ❤️<br>
+Care Level: ∞<br>
+Support System: ALWAYS THERE<br>
+Memories: COUNTLESS<br>
+Future: UNKNOWN... ⏳
+</div>
+<h1>Happy Birthday, Jeevu! 🎉</h1>
+<p class="quote">“Some people become a chapter.<br>Some become a beautiful part of the whole story.” ❤️</p>
+<p><b>Thank you for being part of mine. 🫶🏻</b></p>
+<p class="small">Made with a lot of care, just for you.</p>
+</div>
+</section>
+
+<script>
+const slides=[...document.querySelectorAll(".slide")], bar=document.getElementById("bar"), counter=document.getElementById("counter");
+let current=0, locked=false;
+
+for(let i=0;i<100;i++){let s=document.createElement("i");s.className="star";s.style.left=Math.random()*100+"vw";s.style.top=Math.random()*100+"vh";s.style.animationDelay=Math.random()*2+"s";document.getElementById("stars").appendChild(s)}
+
+function update(){
+ slides.forEach((s,i)=>s.classList.toggle("active",i===current));
+ bar.style.width=((current)/(slides.length-1))*100+"%";
+ counter.textContent=String(current+1).padStart(2,"0")+" / "+slides.length;
+ if(current===4)typeSlide5();
+ if(current===9){confetti();floatHearts(22)}
+}
+function go(n){
+ if(locked)return;
+ if(n<0||n>=slides.length)return;
+ locked=true;current=n;update();setTimeout(()=>locked=false,650);
+}
+document.getElementById("begin").onclick=()=>{go(1);confetti();floatHearts(12)};
+document.querySelectorAll(".next").forEach(b=>b.onclick=()=>go(current+1));
+
+let touchX=0;
+addEventListener("touchstart",e=>touchX=e.touches[0].clientX,{passive:true});
+addEventListener("touchend",e=>{let dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>70)go(current+(dx<0?1:-1))},{passive:true});
+addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key===" "||e.key==="Enter")go(current+1);if(e.key==="ArrowLeft")go(current-1)});
+
+const lines=[
+"> SYSTEM BOOTING...",
+"> Loading birthday surprise...",
+"> Checking today's date...",
+"> 31 AUGUST DETECTED 🎂",
+"> Finding special person...",
+"> Jeevan B V (Jeevu) FOUND ❤️",
+"> Relationship: BEST FRIEND",
+"> Care level: ∞",
+"> Preparing something from the heart...",
+"> SURPRISE READY ✨"
+];
+let li=0;
+function typeTerminal(){
+ if(li<lines.length){terminal.innerHTML+=lines[li]+"<br>";li++;setTimeout(typeTerminal,380)}
+ else{terminal.innerHTML+="<br><span class='cursor'></span>";begin.classList.remove("hidden")}
+}
+typeTerminal();
+
+let typedDone=false;
+function typeSlide5(){
+ if(typedDone)return;typedDone=true;
+ const text="Maybe I don't know exactly what the future holds... and maybe some feelings are better left without pressure. But I want you to know that your care, your support and your presence mean more to me than I can properly explain. ❤️";
+ let el=document.getElementById("typed5");let j=0;
+ function t(){if(j<text.length){el.textContent+=text[j++];setTimeout(t,28)}}
+ t();
+}
+
+const canvas=document.getElementById("confetti"),ctx=canvas.getContext("2d");let ps=[];
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight}resize();addEventListener("resize",resize);
+function confetti(){
+ ps=Array.from({length:180},()=>({x:Math.random()*canvas.width,y:-30-Math.random()*canvas.height,s:4+Math.random()*7,v:2+Math.random()*4,r:Math.random()*6}));
+ let start=performance.now();
+ function draw(t){ctx.clearRect(0,0,canvas.width,canvas.height);
+ ps.forEach(p=>{p.y+=p.v;p.r+=.08;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);
+ ctx.fillStyle=`hsl(${Math.random()*360},90%,70%)`;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s);ctx.restore()});
+ if(t-start<4800)requestAnimationFrame(draw);else ctx.clearRect(0,0,canvas.width,canvas.height)}
+ requestAnimationFrame(draw);
+}
+function floatHearts(n){
+ for(let k=0;k<n;k++)setTimeout(()=>{let h=document.createElement("div");h.className="float";
+ h.textContent=["❤️","💗","🫶🏻","✨"][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+"vw";
+ h.style.animationDuration=(3+Math.random()*3)+"s";document.body.appendChild(h);setTimeout(()=>h.remove(),6500)},k*120)
+}
+</script>
+</body>
+</html>
